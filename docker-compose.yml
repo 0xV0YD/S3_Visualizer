@@ -1,0 +1,15 @@
+services:
+  s3-visualizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: s3-csv-visualizer
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "${APP_PORT:-3001}:3000"
+    restart: unless-stopped
